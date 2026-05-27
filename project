@@ -1,0 +1,92 @@
+print("===== VOTING MACHINE =====")
+
+from PIL import Image as p
+vote1 = 0
+vote2 = 0
+vote3 = 0
+vote4 = 0
+while True:
+    NAME = input("Enter your name: ")
+    AGE = int(input("Enter your age: "))
+
+    if AGE >= 18:
+        print("ELIGIBLE TO VOTE")
+    else:
+        print(" NOT ELIGIBLE TO VOTE")
+
+
+    while True:
+        VOTER_ID = input("Enter voter id: ")
+
+        if VOTER_ID.isdigit() and len(VOTER_ID) == 10:
+            print("Valid voter id")
+            break
+        else:
+            print("Invalid VOTER ID. Please enter again.")
+
+    while True:
+        AADHAR_NUMBER = input("Enter aadhar number: ")
+
+        if AADHAR_NUMBER.isdigit() and len(AADHAR_NUMBER) == 12:
+            print("Valid Aadhar number")
+            break
+        else:
+            print("Invalid AADHAR NUMBER. Please enter again.")
+
+
+    print("ID VERIFICATION SUCCESSFUL")
+
+    Candidate_1 = "JOSEPH VIJAY "
+    Candidate_2 = "STALIN"
+    Candidate_3 = "PALANISWAMI"
+    Candidate_4 = "SEEMAN"
+
+    for i in range(1,2):
+        print("1. JOSEPH VIJAY")
+        print("2. STALIN")
+        print("3. PALANISWAMI")
+        print("4. SEEMAN")
+
+        choice = int(input("Enter your vote (1-4): "))
+
+        if choice == 1:
+            vote1 += 1
+        elif choice == 2:
+            vote2 += 1
+        elif choice == 3:
+            vote3 += 1
+        elif choice == 4:
+            vote4 += 1
+        else:
+            print("Invalid choice!")
+
+    print("\n===== Voting Result =====")
+    print(Candidate_1, ":", vote1, "votes")
+    print(Candidate_2, ":", vote2, "votes")
+    print(Candidate_3, ":", vote3, "votes")
+    print(Candidate_4, ":", vote4, "votes")
+
+    print("====THANKS FOR VOTING=====")
+
+    if vote1 > vote2 and vote1 > vote3 and vote1 > vote4:
+        print("THE WINNER IS ", Candidate_1)
+        s = p.open("C:\\Users\\ADMIN\\Downloads\\vijay.jpg")
+        s.show()
+
+    elif vote2 > vote1 and vote2 > vote3 and vote2 > vote4:
+        print("THE WINNER IS", Candidate_2)
+        s = p.open("C:\\Users\\ADMIN\\Downloads\\stalin.jpg")
+        s.show()
+
+    elif vote3 > vote1 and vote3 > vote2 and vote3 > vote4:
+        print("THE WINNER IS  ", Candidate_3)
+        s = p.open("C:\\Users\\ADMIN\\Downloads\\Palanisamy.jpg")
+        s.show()
+
+    elif vote4 > vote1 and vote4 > vote2 and vote4 > vote3:
+        print("THE WINNER IS ", Candidate_4)
+        s = p.open("C:\\Users\\ADMIN\\Downloads\\seeman.jpg")
+        s.show()
+
+    else:
+        print("TIE BETWEEN CANDIDATES")
